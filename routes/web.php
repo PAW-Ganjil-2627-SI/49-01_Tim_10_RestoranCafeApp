@@ -1,33 +1,30 @@
 <?php
 
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\SessionController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MejaController;
 
-// Halaman utama
 Route::get('/', function () {
-    return redirect()->route('meja.index');
+    return view('welcome');
 });
 
-// Menampilkan semua data meja
-Route::get('/meja', [MejaController::class, 'index'])
-    ->name('meja.index');
+Route::middleware('guest')->group(function (): void {
+    Route::get('login', [SessionController::class, 'create'])->name('login');
+    Route::post('login', [SessionController::class, 'store'])
+        ->middleware('throttle:20,1')->name('login.store');
+    Route::get('register', [RegisterController::class, 'create'])->name('register');
+    Route::post('register', [RegisterController::class, 'store'])
+        ->middleware('throttle:20,1')->name('register.store');
+});
 
-// Menampilkan form tambah meja
-Route::get('/meja/create', [MejaController::class, 'create'])
-    ->name('meja.create');
+Route::middleware('auth')->group(function (): void {
+    Route::post('logout', [SessionController::class, 'destroy'])->name('logout');
 
-// Menyimpan data meja baru
-Route::post('/meja', [MejaController::class, 'store'])
-    ->name('meja.store');
+    Route::get('menu', [MenuController::class, 'index'])
+        ->middleware('role:'.User::ROLE_ADMIN.','.User::ROLE_USER)->name('menu.index');
 
-// Menampilkan form edit meja
-Route::get('/meja/{id}/edit', [MejaController::class, 'edit'])
-    ->name('meja.edit');
-
-// Memperbarui data meja 
-Route::put('/meja/{id}', [MejaController::class, 'update'])
-    ->name('meja.update');
-
-// Menghapus data meja
-Route::delete('/meja/{id}', [MejaController::class, 'destroy'])
-    ->name('meja.destroy');
+    Route::resource('menu', MenuController::class)
+        ->except(['index', 'show'])->middleware('role:'.User::ROLE_ADMIN);
+});
