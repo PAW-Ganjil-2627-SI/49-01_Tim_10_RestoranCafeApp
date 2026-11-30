@@ -1,43 +1,35 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buku Menu Restoran - Modul A (CRUD)</title>
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
+@extends('layouts.app')
 
-<body>
-  <div class="buku-menu">
+@section('title', 'Buku Menu Restoran - Modul A (CRUD)')
 
-    <header>
-      <p class="label">Restoran &amp; Kafe</p>
-      <h1>Buku Menu</h1>
-      <p class="pengantar">Sajian sederhana untuk momen yang istimewa.</p>
-    </header>
-
-    <div class="baris-akun">
-      <span>Masuk sebagai <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->role }})</span>
-      <form method="post" action="{{ route('logout') }}">
-        @csrf
-        <button class="tombol-batal" type="submit">Keluar</button>
-      </form>
+@section('content')
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Buku Menu</h1>
+      <p class="page-subtitle">Sajian sederhana untuk momen yang istimewa.</p>
     </div>
-
-    @if (auth()->user()->isAdmin())
-      @include('menu.form')
-    @endif
-
-    @include('menu.daftar_menu')
-
-    <footer>
-      <p class="penutup">Selamat menikmati.</p>
-      <p class="catatan">Jika memiliki alergi, silakan informasikan kepada staf.</p>
-    </footer>
-
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{{ route('menu.index') }}" class="text-decoration-none text-muted-green">Home</a></li>
+        <li class="breadcrumb-item active text-main" aria-current="page">Buku Menu</li>
+      </ol>
+    </nav>
   </div>
 
-  <script src="{{ asset('js/script.js') }}"></script>
-</body>
-</html>
+  @if ($pesan)
+    <div id="pesan-status" class="alert {{ $pesan['tipe'] === 'gagal' ? 'alert-danger' : 'alert-success' }} alert-dismissible fade show" role="alert">
+      {{ $pesan['teks'] }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  @endif
 
+  @if (auth()->user()->isAdmin())
+    @include('menu.form')
+  @endif
+
+  @include('menu.daftar_menu')
+@endsection
+
+@push('scripts')
+  <script src="{{ asset('js/script.js') }}"></script>
+@endpush
