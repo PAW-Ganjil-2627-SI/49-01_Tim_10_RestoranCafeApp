@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SessionController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,9 @@ Route::middleware('guest')->group(function (): void {
     Route::get('login', [SessionController::class, 'create'])->name('login');
     Route::post('login', [SessionController::class, 'store'])
         ->middleware('throttle:20,1')->name('login.store');
+    Route::get('register', [RegisterController::class, 'create'])->name('register');
+    Route::post('register', [RegisterController::class, 'store'])
+        ->middleware('throttle:20,1')->name('register.store');
 });
 
 Route::middleware('auth')->group(function (): void {
