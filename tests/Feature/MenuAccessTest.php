@@ -78,6 +78,22 @@ class MenuAccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_guest_can_register_as_visitor_and_cannot_access_admin_routes(): void
+    {
+        $this->get('/register')->assertOk()->assertSee('Daftar Akun');
+        $this->post('/register', [
+            'name' => 'Pengunjung Baru',
+            'email' => 'baru@menu.test',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertRedirect('/menu');
+
+        $registered = User::where('email', 'baru@menu.test')->firstOrFail();
+        $this->assertSame(User::ROLE_USER, $registered->role);
+        $this->assertAuthenticatedAs($registered);
+        $this->get('/menu/create')->assertForbidden();
+    }
+
     public function test_visitor_can_read_but_receives_403_on_menu_management_routes(): void
     {
         $this->post('/login', ['email' => 'user@menu.test', 'password' => self::USER_PASSWORD])
