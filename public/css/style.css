@@ -130,7 +130,17 @@ h1 {
   background: transparent;
   border: 1px solid #b9a27d;
   cursor: pointer;
-  display: none;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.baris-akun {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #6d5738;
 }
 
 .tombol-batal:hover {
