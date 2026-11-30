@@ -16,10 +16,13 @@
       <p class="pengantar">Sajian sederhana untuk momen yang istimewa.</p>
     </header>
 
-    <form method="post" action="{{ route('logout') }}">
-      @csrf
-      <button class="tombol-batal" type="submit">Keluar</button>
-    </form>
+    <div class="baris-akun">
+      <span>Masuk sebagai <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->role }})</span>
+      <form method="post" action="{{ route('logout') }}">
+        @csrf
+        <button class="tombol-batal" type="submit">Keluar</button>
+      </form>
+    </div>
 
     @if (auth()->user()->isAdmin())
       @include('menu.form')

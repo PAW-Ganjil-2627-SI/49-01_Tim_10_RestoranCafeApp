@@ -27,7 +27,10 @@
           <input id="email" name="email" type="email" autocomplete="username" value="{{ old('email') }}" required></p>
         <p><label for="password">Kata sandi</label><br>
           <input id="password" name="password" type="password" autocomplete="current-password" required></p>
-        <button class="tombol-simpan" type="submit">Masuk</button>
+        <div class="aksi-form">
+          <button class="tombol-simpan" type="submit">Masuk</button>
+          <a class="tombol-batal" href="{{ route('register') }}">Daftar Akun</a>
+        </div>
       </form>
     </section>
   </main>
