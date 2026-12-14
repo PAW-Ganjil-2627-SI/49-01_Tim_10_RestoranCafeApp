@@ -13,3 +13,8 @@ Route::get('/pegawai/{id}/edit', [PegawaiController::class, 'edit'])->name('pega
 Route::put('/pegawai/{id}', [PegawaiController::class, 'update'])->name('pegawai.update');
 
 Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/pegawai', function () {
+    return \App\Models\Pegawai::all();
+});
