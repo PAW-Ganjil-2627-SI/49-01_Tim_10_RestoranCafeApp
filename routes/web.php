@@ -39,3 +39,7 @@ Route::middleware('auth')->group(function (): void {
     Route::resource('pegawai', PegawaiController::class)
         ->except(['index', 'create', 'show'])->middleware('role:'.User::ROLE_ADMIN);
 });
+
+Route::get('/api/meja', function () {
+    return \App\Models\Meja::all();
+});
