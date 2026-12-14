@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Pegawai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Data Pegawai Restoran</h1>
+    <p>Pengelolaan data Chef, Waiter, dan Kasir</p>
+
+    <hr>
+    
+    <h2>Tambah Data Pegawai</h2>
+
+    <form>
+        <label>Nama Pegawai :</label><br>
+        <input type="text" placeholder="Masukkan nama"><br><br>
+
+        <label>Nomor KOntak :</label><br>
+        <input type="text" placeholder="Masukkan Nomor kontak"><br><br>
+
+        <label>Jabatan :</label>
+        <select>
+            <option>Chef</option>
+            <option>Waiter</option>
+            <option>Kasir</option>
+        </select><br><br>
+
+        <label>Status :</label>
+        <select>
+            <option>Aktif</option>
+            <option>Tidak Aktif</option>
+        </select><br><br>
+
+        <button type="submit">Tambah Pegawai</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Daftar Pegawai</h2>
+
+    <table>
+
+        <tr>
+            <th>No</th>
+            <th>Nama Pegawai</th>
+            <th>Nomor Kontak</th>
+            <th>Jabatan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Andi Cobra</td>
+            <td>085232234334</td>
+            <td>Chef</td>
+            <td>Aktif</td>
+            <td>
+                <button>Edit</button>
+                <button>Hapus</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Budi Galaxy</td>
+            <td>085121122332</td>
+            <td>Waiters</td>
+            <td>Aktif</td>
+            <td>
+                <button>Edit</button>
+                <button>Hapus</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Rahul</td>
+            <td>085343344554</td>
+            <td>Kasir</td>
+            <td>Aktif</td>
+            <td>
+                <button>Edit</button>
+                <button>Hapus</button>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

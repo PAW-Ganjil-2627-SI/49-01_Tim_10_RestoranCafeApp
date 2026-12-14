@@ -31,13 +31,13 @@
             </a>
           </li>
           <li class="sidebar-menu-item">
-            <a href="#" class="sidebar-menu-link disabled" aria-disabled="true" title="Modul Individu B">
+            <a href="{{ route('meja.index') }}" class="sidebar-menu-link {{ request()->routeIs('meja.*') ? 'active' : '' }}">
               <i class="bi bi-table"></i>
               <span>Master Meja &amp; Area</span>
             </a>
           </li>
           <li class="sidebar-menu-item">
-            <a href="#" class="sidebar-menu-link disabled" aria-disabled="true" title="Modul Individu C">
+            <a href="{{ route('pegawai.index') }}" class="sidebar-menu-link {{ request()->routeIs('pegawai.*') ? 'active' : '' }}">
               <i class="bi bi-people-fill"></i>
               <span>Staff &amp; Pegawai</span>
             </a>
