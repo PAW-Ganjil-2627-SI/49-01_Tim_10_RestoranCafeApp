@@ -40,12 +40,11 @@ Route::middleware('auth')->group(function (): void {
         ->except(['index', 'create', 'show'])->middleware('role:'.User::ROLE_ADMIN);
 });
 
-<<<<<<< HEAD
+Route::get('/api/meja', function () {
+    return \App\Models\Meja::all();
+});
+
 // Endpoint API untuk praktikum deployment
 Route::get('/api/menus', function () {
     return \App\Models\Menu::all();
-=======
-Route::get('/api/meja', function () {
-    return \App\Models\Meja::all();
->>>>>>> 58b0604458285f32577ff2193a35ca0f6397c0e3
 });
