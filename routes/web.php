@@ -39,3 +39,8 @@ Route::middleware('auth')->group(function (): void {
     Route::resource('pegawai', PegawaiController::class)
         ->except(['index', 'create', 'show'])->middleware('role:'.User::ROLE_ADMIN);
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/menus', function () {
+    return \App\Models\Menu::all();
+});
